@@ -1,6 +1,6 @@
 # mphotle.com
 
-Client-facing landing page for **Mphotle**, an independent software engineering practice focused on business websites, custom web applications, and WhatsApp first-line support and booking workflows.
+Client-facing landing page for **Mphotle**, a software engineering practice focused on business websites, custom web applications, and WhatsApp first-line support and booking workflows.
 
 ## Project Goals
 
