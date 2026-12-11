@@ -6,10 +6,50 @@
         <title>mphotle.com — Practical Software Built Around How You Work</title>
         <meta name="description" content="Mphotle designs and builds fast business websites, custom web applications, and automated WhatsApp support workflows for clients worldwide."/>
         <link rel="stylesheet" href="./css/styles.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
         <script src="./js/canvas.js" defer></script>
         <script src="https://cdn.tailwindcss.com"></script>
+        <script src="./js/tailwind-config.js"></script>
     </head>
     <body>
         <canvas id="tech-bg-canvas" aria-hidden="true"></canvas>
+    
+        <div class="relative z-10 flex flex-col min-h-screen">
+            <header class="sticky top-0 z-50 bg-white/10 backdrop-blur-[2px]">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                    <a href="#" class="inline-flex items-center font-mono text-lg sm:text-xl font-bold tracking-tight leading-none group focus:outline-none" aria-label="mphotle.com home">
+                        <span class="text-[#0284C7] mr-0.5" aria-hidden="true">&gt;<span class="cursor-blink">_</span></span><span class="text-[#0F172A] group-hover:text-[#1E293B] transition-colors">mphotle</span><span class="text-[#1D4ED8]">.com</span>
+                    </a>
+
+                    <!-- Right High-Contrast CTA + Mobile Menu Button -->
+                    <div class="flex items-center gap-2.5">
+                        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#475569]">
+                            <a href="#services" class="hover:text-[#1D4ED8] transition-colors">Services</a>
+                            <a href="#whatsapp-demo" class="hover:text-[#1D4ED8] transition-colors">WhatsApp Demo</a>
+                            <a href="#approach" class="hover:text-[#1D4ED8] transition-colors">How I Build</a>
+                        </nav>
+                        <button
+                            id="mobile-menu-btn"
+                            type="button"
+                            aria-label="Toggle navigation menu"
+                            class="md:hidden p-2 rounded-lg bg-white border border-slate-300 text-[#0F172A] hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] transition-colors"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Dropdown Menu -->
+                <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 space-y-1">
+                    <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#1D4ED8] hover:text-white transition-colors">Services</a>
+                    <a href="#whatsapp-demo" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#1D4ED8] hover:text-white transition-colors">WhatsApp Example</a>
+                    <a href="#approach" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#1D4ED8] hover:text-white transition-colors">How I Work</a>
+                </div>
+            </header>
+        </div>
     </body>
 </html>

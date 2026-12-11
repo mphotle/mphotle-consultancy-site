@@ -19,3 +19,36 @@ body {
     z-index: 0;
     pointer-events: none;
 }
+
+/* Terminal Cursor Blink on >_mphotle.com */
+.cursor-blink {
+    animation: cursor-blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-blink {
+        animation: none;
+    }
+}
+
+/* High-Contrast Buttons */
+.btn-primary {
+    background-color: #1D4ED8;
+    color: #FFFFFF;
+    border: 1px solid #1D4ED8;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1E3A8A;
+    border-color: #1E3A8A;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(30, 58, 138, 0.28);
+}
