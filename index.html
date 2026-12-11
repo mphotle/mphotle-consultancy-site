@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
     <script src="./js/canvas.js" defer></script>
+    <script src="./js/main.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="./js/tailwind-config.js"></script>
 </head>
@@ -889,7 +890,196 @@
                     </div>
                 </div>
             </section>
+            <section id="contact" class="py-8 sm:py-14">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                    <div class="glass-panel-strong rounded-2xl p-6 sm:p-9">
+                        <div class="mb-6">
+                            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#1D4ED8] mb-1">
+                                Start a Conversation
+                            </p>
+                            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] mb-2">
+                                Let's Discuss Your Idea or Bottleneck
+                            </h2>
+                            <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+                                Tell me what you are looking to build, improve, or automate. Whether you are an
+                                individual launching
+                                a
+                                new venture or an established business streamlining daily operations, send a note below
+                                and I will
+                                follow up directly.
+                            </p>
+                        </div>
 
+                        <!--
+                            SERVERLESS EMAIL CONNECTION:
+                            Deliver submissions directly to hello@mphotle.com without maintaining a backend server
+                        -->
+                        <form id="contact-form" class="space-y-4" action="https://api.web3forms.com/submit"
+                            method="POST" novalidate>
+                            <input type="hidden" name="access_key" value="d1a4ea01-04f4-41ae-aac8-68ff41073729">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="input-name"
+                                        class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1">
+                                        Your Name *
+                                    </label>
+                                    <input id="input-name" name="name" type="text" required
+                                        placeholder="e.g. Jordan Taylor"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1D4ED8]" />
+                                </div>
+
+                                <div>
+                                    <label for="input-email"
+                                        class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1">
+                                        Email Address *
+                                    </label>
+                                    <input id="input-email" name="email" type="email" required
+                                        placeholder="you@example.com"
+                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1D4ED8]" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="input-org" class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1">
+                                    Business or Project Name (Optional)
+                                </label>
+                                <input id="input-org" name="business_or_project" type="text"
+                                    placeholder="Optional — leave blank if reaching out as an individual"
+                                    class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1D4ED8]" />
+                            </div>
+
+                            <!-- Multi-Select Pills -->
+                            <div>
+                                <span class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-2">
+                                    What do you need help with?
+                                </span>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" data-chip="Business Website" aria-pressed="true"
+                                        class="topic-chip px-3.5 py-2 rounded-lg text-xs font-bold bg-[#1D4ED8] text-white border border-[#1D4ED8] transition-colors">
+                                        Business Website
+                                    </button>
+                                    <button type="button" data-chip="Custom Web App" aria-pressed="false"
+                                        class="topic-chip px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-[#0F172A] border border-slate-300 hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] transition-colors">
+                                        Custom Web App
+                                    </button>
+                                    <button type="button" data-chip="WhatsApp Support / Booking Bot"
+                                        aria-pressed="false"
+                                        class="topic-chip px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-[#0F172A] border border-slate-300 hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] transition-colors">
+                                        WhatsApp Support / Booking Bot
+                                    </button>
+                                    <button type="button" data-chip="Not Sure Yet — Let's Discuss" aria-pressed="false"
+                                        class="topic-chip px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-[#0F172A] border border-slate-300 hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] transition-colors">
+                                        Not Sure Yet — Let's Discuss
+                                    </button>
+                                </div>
+                                <input type="hidden" id="selected-topics-field" name="selected_topics"
+                                    value="Business Website" />
+                            </div>
+
+                            <div>
+                                <label for="input-message"
+                                    class="block text-xs sm:text-sm font-bold text-[#0F172A] mb-1">
+                                    Tell me about your goal or problem *
+                                </label>
+                                <textarea id="input-message" name="message" rows="4" required
+                                    placeholder="Share what you are trying to build, automate, or improve..."
+                                    class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-300 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1D4ED8] resize-y"></textarea>
+                            </div>
+
+                            <!-- Validation Message -->
+                            <div id="form-validation-msg"
+                                class="hidden p-3 rounded-lg bg-red-50 border border-red-300 text-red-800 text-xs font-semibold">
+                                Please enter your name, a valid email address, and a brief note about your goal or
+                                problem.
+                            </div>
+
+                            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <button type="submit"
+                                    class="btn-primary w-full sm:w-auto px-6 py-3 rounded-lg font-semibold text-sm">
+                                    Send Inquiry
+                                </button>
+
+                                <div class="flex items-center gap-2 text-xs text-[#475569]">
+                                    <span>Direct email:</span>
+                                    <a href="mailto:hello@mphotle.com"
+                                        class="font-bold text-[#1D4ED8] hover:text-[#1E3A8A] underline">
+                                        hello@mphotle.com
+                                    </a>
+                                    <button id="copy-email-btn" type="button"
+                                        class="px-2.5 py-1 rounded bg-white border border-slate-300 text-[#0F172A] hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] font-semibold text-[11px] transition-colors">
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="copy-feedback" class="hidden text-xs font-bold text-[#1D4ED8]">
+                                Copied hello@mphotle.com to clipboard.
+                            </p>
+                        </form>
+
+                        <!-- Confirmation State -->
+                        <div id="form-confirmation" class="hidden space-y-4 py-2">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-[#EFF6FF] border border-[#1D4ED8]/25 text-[#1D4ED8] flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-[#0F172A]">Inquiry Ready &amp; Logged</h3>
+                                    <p class="text-xs text-[#475569]">Recipient: hello@mphotle.com</p>
+                                </div>
+                            </div>
+
+                            <p id="confirmation-greeting" class="text-sm text-[#475569] leading-relaxed"></p>
+
+                            <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-2 text-xs sm:text-sm">
+                                <p><span class="font-bold text-[#0F172A]">From:</span> <span id="summary-from"
+                                        class="text-[#475569]"></span>
+                                </p>
+                                <p><span class="font-bold text-[#0F172A]">Areas Selected:</span> <span
+                                        id="summary-topics" class="font-bold text-[#1D4ED8]"></span></p>
+                                <p><span class="font-bold text-[#0F172A]">Goal / Problem:</span> <span id="summary-note"
+                                        class="text-[#475569]"></span></p>
+                            </div>
+
+                            <button id="reset-form-btn" type="button"
+                                class="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold">
+                                Send Another Note
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <footer class="bg-white/90 backdrop-blur-md border-t border-slate-900/10 py-6">
+                <div
+                    class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm">
+                        <a href="#"
+                            class="inline-flex items-center font-mono text-lg sm:text-xl font-bold tracking-tight leading-none group focus:outline-none"
+                            aria-label="mphotle.com home">
+                            <span class="text-[#0284C7] mr-0.5" aria-hidden="true">&gt;<span
+                                    class="cursor-blink">_</span></span><span
+                                class="text-[#0F172A] group-hover:text-[#1E293B] transition-colors">mphotle</span><span
+                                class="text-[#1D4ED8]">.com</span>
+                        </a>
+                        <span class="text-slate-300">|</span>
+                        <a href="mailto:hello@mphotle.com"
+                            class="font-semibold text-[#1D4ED8] hover:text-[#1E3A8A] underline">
+                            hello@mphotle.com
+                        </a>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-[#475569]">&copy; Mphotle 2026</span>
+                    </div>
+
+                    <button id="toggle-motion-btn" type="button" aria-pressed="false"
+                        class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[#0F172A] hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A] text-xs font-semibold transition-colors">
+                        Pause background motion
+                    </button>
+                </div>
+            </footer>
         </main>
     </div>
 </body>
