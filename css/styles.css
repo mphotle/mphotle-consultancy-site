@@ -37,6 +37,23 @@ body {
     }
 }
 
+/* Translucent Frosted-Glass Panels */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.glass-panel-strong {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
 /* High-Contrast Buttons */
 .btn-primary {
     background-color: #1D4ED8;
@@ -48,6 +65,20 @@ body {
 .btn-primary:hover {
     background-color: #1E3A8A;
     border-color: #1E3A8A;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(30, 58, 138, 0.28);
+}
+
+.btn-secondary {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1.5px solid #94A3B8;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.btn-secondary:hover {
+    background-color: #0F172A;
+    border-color: #0F172A;
     color: #FFFFFF;
     transform: translateY(-1px);
     box-shadow: 0 8px 18px rgba(30, 58, 138, 0.28);
