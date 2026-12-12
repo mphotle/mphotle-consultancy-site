@@ -82,8 +82,10 @@ const summaryFrom = document.getElementById('summary-from');
 const summaryTopics = document.getElementById('summary-topics');
 const summaryNote = document.getElementById('summary-note');
 const resetFormBtn = document.getElementById('reset-form-btn');
+const submitBtn = contactForm.querySelector('button[type="submit"]');
+const defaultValidationText = formValidationMsg.textContent;
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('input-name').value.trim();
     const email = document.getElementById('input-email').value.trim();
@@ -93,18 +95,49 @@ contactForm.addEventListener('submit', (e) => {
     const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     if (!name || !isEmailValid || !message) {
+        formValidationMsg.textContent = defaultValidationText;
         formValidationMsg.classList.remove('hidden');
         return;
     }
 
     formValidationMsg.classList.add('hidden');
-    confirmationGreeting.textContent = `Thank you, ${name}. Your inquiry summary has been prepared, and I will follow up at ${email} within one business day.`;
-    summaryFrom.textContent = org ? `${name} (${email}) — ${org}` : `${name} (${email})`;
-    summaryTopics.textContent = topics;
-    summaryNote.textContent = message;
 
-    contactForm.classList.add('hidden');
-    formConfirmation.classList.remove('hidden');
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+    try {
+        const formData = new FormData(contactForm);
+        formData.set('subject', `New mphotle.com inquiry from ${name}`);
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Submission rejected by server.');
+        }
+
+        confirmationGreeting.textContent = `Thank you, ${name}. Your inquiry has been sent to hello@mphotle.com, and I will follow up at ${email} within one business day.`;
+        summaryFrom.textContent = org ? `${name} (${email}) — ${org}` : `${name} (${email})`;
+        summaryTopics.textContent = topics;
+        summaryNote.textContent = message;
+
+        contactForm.classList.add('hidden');
+        formConfirmation.classList.remove('hidden');
+    } catch (error) {
+        formValidationMsg.innerHTML = `Unable to send your message right now (${error.message}). Please try again or email <a href="mailto:hello@mphotle.com" class="underline font-bold">hello@mphotle.com</a> directly.`;
+        formValidationMsg.classList.remove('hidden');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+    }
 });
 
 resetFormBtn.addEventListener('click', () => {
@@ -113,6 +146,8 @@ resetFormBtn.addEventListener('click', () => {
         chip.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
     });
     syncTopicChips();
+    formValidationMsg.textContent = defaultValidationText;
+    formValidationMsg.classList.add('hidden');
     formConfirmation.classList.add('hidden');
     contactForm.classList.remove('hidden');
 });
