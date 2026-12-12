@@ -131,7 +131,14 @@ contactForm.addEventListener('submit', async (e) => {
         contactForm.classList.add('hidden');
         formConfirmation.classList.remove('hidden');
     } catch (error) {
-        formValidationMsg.innerHTML = `Unable to send your message right now (${error.message}). Please try again or email <a href="mailto:hello@mphotle.com" class="underline font-bold">hello@mphotle.com</a> directly.`;
+        formValidationMsg.textContent = `Unable to send your message right now (${error.message}). Please try again or email `;
+
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = 'mailto:hello@mphotle.com';
+        fallbackLink.className = 'underline font-bold';
+        fallbackLink.textContent = 'hello@mphotle.com';
+
+        formValidationMsg.append(fallbackLink, ' directly.');
         formValidationMsg.classList.remove('hidden');
     } finally {
         submitBtn.disabled = false;
