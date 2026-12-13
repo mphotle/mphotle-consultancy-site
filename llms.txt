@@ -1,0 +1,22 @@
+# mphotle.com
+
+> Practical software engineering by Mphotle — fast business websites, custom web applications, and automated WhatsApp 
+first-line support built around real operational workflows.
+
+## Core Services
+- **Business Websites:** Fast, responsive, low-maintenance websites designed to establish credibility and route 
+  inquiries directly without plugin bloat.
+- **Custom Web Applications:** Browser-based operational workspaces with role-based logins to replace manual spreadsheets
+  and email threads.
+- **WhatsApp First-Line Support:** Automated 24/7 WhatsApp assistants that answer recurring FAQs, qualify leads, book 
+  appointments, and deliver structured summaries to your team.
+
+## How Engagements Work
+1. **Understand Your Work:** Audit current bottlenecks before recommending tools.
+2. **Pick the Right Tool:** Recommend the simplest build that fits workflow and budget.
+3. **Build & Hand Over:** Deliver tested code, clear documentation, and full client ownership with zero lock-in.
+
+## Contact & Links
+- Website: https://mphotle.com/
+- Email: hello@mphotle.com
+- GitHub: https://github.com/mphotle

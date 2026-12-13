@@ -12,10 +12,71 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mphotle" />
+    <meta property="og:title" content="mphotle.com — Practical Software Built Around How You Work" />
+    <meta property="og:description"
+        content="Fast business websites, custom web applications, and automated WhatsApp first-line support built around your actual workflow." />
+    <meta property="og:url" content="https://mphotle.com/" />
+    <!-- Primary 16:9 Banner (LinkedIn, X, Facebook, Slack) -->
+    <meta property="og:image" content="https://mphotle.com/assets/img/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <!-- Secondary 1:1 Square Thumbnail (WhatsApp, compact mobile cards) -->
+    <meta property="og:image" content="https://mphotle.com/assets/img/logo-square.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+
     <script src="./js/canvas.js" defer></script>
     <script src="./js/main.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="./js/tailwind-config.js"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://mphotle.com/#person",
+                "name": "Mphotle",
+                "url": "https://mphotle.com/",
+                "jobTitle": "Software Engineer",
+                "email": "mailto:hello@mphotle.com",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Johannesburg",
+                    "addressRegion": "South Africa",
+                    "addressCountry": "ZA"
+                },
+                "sameAs": [
+                    "https://github.com/mphotle"
+                ]
+            },
+            {
+                "@type": "ProfessionalService",
+                "@id": "https://mphotle.com/#service",
+                "name": "mphotle.com",
+                "url": "https://mphotle.com/",
+                "logo": "https://mphotle.com/assets/img/logo-square.jpg",
+                "image": "https://mphotle.com/assets/img/og-preview.jpg",
+                "founder": { "@id": "https://mphotle.com/#person" },
+                "email": "hello@mphotle.com",
+                "areaServed": ["Johannesburg", "South Africa", "Worldwide"],
+                "description": "Software engineering practice building fast business websites, custom web applications, and automated WhatsApp first-line support workflows.",
+                "knowsAbout": [
+                    "Business Websites",
+                    "Custom Web Applications",
+                    "WhatsApp Business Automation",
+                    "Backend Software Engineering"
+                ]
+            }
+        ]
+    }
+    </script>
 </head>
 
 <body>
@@ -1073,6 +1134,9 @@
                         </a>
                         <span class="text-slate-300">|</span>
                         <span class="text-[#475569]">&copy; Mphotle 2026</span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-[#475569]">Based in South Africa &mdash; Serving local and international
+                            clients</span>
                     </div>
 
                     <button id="toggle-motion-btn" type="button" aria-pressed="false"
