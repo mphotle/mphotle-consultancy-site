@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mphotle.com/sitemap.xml
